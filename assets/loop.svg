@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 160" width="830" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#222">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect width="830" height="160" rx="8" fill="#fff"/>
+<rect x="140" y="12" width="522" height="136" rx="6" fill="#FFFFDE" stroke="#AAAA33"/>
+<text x="401" y="34">Automatic loop</text>
+<rect x="10" y="50" width="110" height="64" rx="32" fill="#ECECFF" stroke="#9370DB"/><text x="65" y="78">You agree</text><text x="65" y="97">on the rules</text>
+<rect x="158" y="50" width="90" height="64" rx="6" fill="#ECECFF" stroke="#9370DB"/><text x="203" y="78">Critics</text><text x="203" y="97">score</text>
+<rect x="280" y="50" width="100" height="64" rx="6" fill="#ECECFF" stroke="#9370DB"/><text x="330" y="78">Writer</text><text x="330" y="97">improves</text>
+<rect x="494" y="50" width="150" height="64" rx="6" fill="#ECECFF" stroke="#9370DB"/><text x="569" y="78">New critics</text><text x="569" y="97">compare blind</text>
+<rect x="686" y="50" width="134" height="64" rx="32" fill="#ECECFF" stroke="#9370DB"/><text x="753" y="78">Outside check</text><text x="753" y="97">and report</text>
+<path d="M120 82H157" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M248 82H279" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M380 68H493" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M494 96H381" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="437" y="116" font-size="13">best stays</text>
+<path d="M644 82H685" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

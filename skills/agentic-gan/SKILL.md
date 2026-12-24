@@ -45,6 +45,11 @@ the bar, launch agents, run scripts on their files and report. An
 orchestrator that "just fixes a few" mixes its own taste, and its own
 leniency, into the result.
 
+**After the go-ahead the loop runs by itself.** Judging, handing the verdicts to
+the writer, the rewrite and the next judging follow one another without the user
+carrying anything across. Show progress each round, but do not wait for a reply.
+Stop to ask only for a decision that is theirs: a stall, or the round limit.
+
 ## Roles
 
 | Role | How many | Sees | Never sees |
@@ -53,6 +58,21 @@ leniency, into the result.
 | Critic | 3-5 personas, drawn from a pool (or fixed) | the rubric and the items | other scores, authorship, whether an item was rewritten |
 | Writer | 1 per batch, kept for the whole run | failed items, scores, critic notes, constraints, titles already taken | the critics' persona files |
 | Held-out critic | 1, only at the end | the rubric and a sample | everything from the loop |
+
+## Which agent you are
+
+This works in any coding agent that reads `SKILL.md` skills. It needs three
+things, whatever your tool calls them:
+
+- **A fresh context for each critic.** A subagent or task tool is the usual way.
+  Without one, start each critic as a new non-interactive run of your own command
+  line tool, passing the critic instructions as the prompt.
+- **A writer you can come back to.** Send it a follow-up, or resume its session.
+  If you can do neither, start a new writer each round and hand it the history.
+- **Node.js** for the scripts. Their paths are relative to this skill's folder.
+
+If you cannot give a critic a fresh context at all, say so and stop: judging in
+your own context is grading your own work.
 
 ## Start with an interview: guide, don't just launch
 
