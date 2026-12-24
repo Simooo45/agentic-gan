@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Agentic GAN, before/after report. (c) 2026 Simone Elia, CC BY 4.0, https://github.com/Simooo45/agentic-gan
 //
-//   node report.mjs draw  pool.tsv          (one persona per type: type<TAB>name<TAB>description)
+//   node report.mjs draw  pool.tsv [last-draw.tsv]   (one persona per type: type<TAB>name<TAB>description;
+//                                                     with the last draw, only one seat changes)
 //   node report.mjs blind old.tsv new.tsv audit.tsv key.tsv [--sample N]
 //   node report.mjs pick  old.tsv new.tsv key.tsv "rule" votes.tsv... --kept kept.tsv --failed failed.tsv
 //   node report.mjs build original.tsv final.tsv key.tsv "rule" votes.tsv...
@@ -74,11 +75,19 @@ export function compare(original, final, key, rule, votes) {
   }
 }
 
-/** One random persona per type, so the jury changes but its mix does not. */
-export function draw(pool, random = Math.random) {
+/** One persona per type. Given the last jury, only one seat changes, so cycles stay comparable. */
+export function draw(pool, last = '', random = Math.random) {
   const types = new Map()
   for (const [type, ...persona] of rows(pool)) types.set(type, [...(types.get(type) ?? []), persona.join('\t')])
-  return [...types].map(([type, all]) => `${type}\t${all[Math.floor(random() * all.length)]}\n`).join('')
+  const any = (a) => a[Math.floor(random() * a.length)]
+  const seats = new Map(rows(last).map(([type, ...persona]) => [type, persona.join('\t')]))
+  const open = [...seats.keys()].filter((type) => types.get(type)?.some((p) => p !== seats.get(type)))
+  const swap = any(open)
+  return [...types].map(([type, all]) => {
+    const seat = seats.get(type)
+    if (type === swap) return `${type}\t${any(all.filter((p) => p !== seat))}\n`
+    return `${type}\t${all.includes(seat) ? seat : any(all)}\n`
+  }).join('')
 }
 
 /** After a round: a rewrite replaces the old version only if it does better. */
@@ -124,7 +133,9 @@ export function markdown(r) {
 }
 
 function selftest() {
-  assert.equal(draw('pedant\tAda\nfun\tBo\nfun\tCy', () => 0.9), 'pedant\tAda\nfun\tCy\n')
+  assert.equal(draw('pedant\tAda\nfun\tBo\nfun\tCy', '', () => 0.9), 'pedant\tAda\nfun\tCy\n')
+  const two = 'a\tA1\na\tA2\nb\tB1\nb\tB2'
+  assert.equal(draw(two, 'a\tA1\nb\tB1', () => 0), 'a\tA2\nb\tB1\n') // one seat changes, one stays
   const original = 'a\told <b>\nb\tsame\nc\tgone', final = 'a\tnew\nb\tsame'
   const { audit, key } = blind(original, final)
   assert.equal(rows(audit).length, 3) // a twice, b once
@@ -153,7 +164,8 @@ function main([command, ...argv]) {
   }
   const sample = flag('--sample'), keptFile = flag('--kept'), failedFile = flag('--failed')
   const read = (f) => fs.readFileSync(f, 'utf8')
-  if (command === 'draw' && argv.length === 1) return process.stdout.write(draw(read(argv[0])))
+  if (command === 'draw' && (argv.length === 1 || argv.length === 2))
+    return process.stdout.write(draw(read(argv[0]), argv[1] ? read(argv[1]) : ''))
   if (command === 'blind' && argv.length === 4) {
     const [original, final, auditFile, keyFile] = argv
     const { audit, key } = blind(read(original), read(final), sample ? Number(sample) : undefined)

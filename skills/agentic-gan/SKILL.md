@@ -50,7 +50,7 @@ leniency, into the result.
 | Role | How many | Sees | Never sees |
 |---|---|---|---|
 | Orchestrator | 1 (you) | everything | |
-| Critic | 3-5 personas, fixed or drawn from a pool | the rubric and the items | other scores, authorship, whether an item was rewritten |
+| Critic | 3-5 personas, drawn from a pool (or fixed) | the rubric and the items | other scores, authorship, whether an item was rewritten |
 | Writer | 1 per batch, kept for the whole run | failed items, scores, critic notes, constraints, titles already taken | the critics' persona files |
 | Held-out critic | 1, only at the end | the rubric and a sample | everything from the loop |
 
@@ -73,9 +73,10 @@ recommendation first.
 2. **For whom, and what is wrong.** The audience and the complaint in their
    words. Ask for one or two examples they love and one or two they hate: they
    anchor the rubric and become the calibration items.
-3. **Jury.** Propose the personas, one line each, and the rubric axes. Let the
-   user change them: they know their audience. Offer a pool to draw from (see
-   Critics) when the audience is varied.
+3. **Jury.** Propose a pool of personas to draw from each cycle (see Critics),
+   one line each, listed by name, and the rubric axes. Let the user change
+   them: they know their audience. With a narrow audience or a small run,
+   propose a fixed jury instead and say why.
 4. **Threshold.** The score that ends the loop. Offer concrete options, for
    example strict (every item passes, mean 8), standard (every item passes,
    mean 7, floor 5, recommended), or quick (90% pass).
@@ -141,14 +142,21 @@ and the newcomer. If two personas would always agree, keep one.
 
 ### A rotating jury (persona pool)
 
-A writer can learn the taste of a fixed jury. With a **pool**, each cycle draws
-different personas, so a rewrite has to work for the audience and not for four
-particular people. Write 2-4 personas per type (distracted, pedant, delight,
-newcomer) in `pool.tsv` as `type<TAB>name<TAB>who they are`, agree it with the
-user, then draw before each judging:
+A writer can learn the taste of a fixed jury. With a **pool**, the jury changes
+a little from cycle to cycle, so a rewrite has to work for the audience and not
+for four particular people. This is the default.
+
+**Keep the pool only slightly larger than the jury, and keep an overlap.** Change
+one seat per cycle: if the whole jury changes, you cannot tell whether a score
+moved because of the text or because of the readers, and the writer chases a new
+taste every time. For 4 seats, 5-6 personas are enough: one per type (distracted,
+pedant, delight, newcomer) plus one or two spares. Write them in `pool.tsv` as
+`type<TAB>name<TAB>who they are`, agree it with the user, then draw before each
+judging, passing the last draw from the second time on:
 
 ```
-node scripts/report.mjs draw pool.tsv
+node scripts/report.mjs draw pool.tsv > draw1.tsv
+node scripts/report.mjs draw pool.tsv draw1.tsv > draw2.tsv
 ```
 
 Take the draw as it comes: choosing by hand brings your taste back in. Old and
