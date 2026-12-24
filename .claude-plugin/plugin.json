@@ -1,0 +1,10 @@
+{
+  "name": "agentic-gan",
+  "description": "An adversarial quality loop made of agents: persona critics judge every item, a separate writer rewrites what fails, fresh critics judge again, until a bar fixed in advance is met, with a held-out audit at the end.",
+  "version": "1.1.0",
+  "author": { "name": "Simone Elia", "url": "https://github.com/Simooo45" },
+  "homepage": "https://github.com/Simooo45/agentic-gan",
+  "repository": "https://github.com/Simooo45/agentic-gan",
+  "license": "CC-BY-4.0",
+  "keywords": ["agents", "evaluation", "llm-as-judge", "evaluator-optimizer", "content-quality"]
+}
