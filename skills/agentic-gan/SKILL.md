@@ -51,7 +51,7 @@ leniency, into the result.
 |---|---|---|---|
 | Orchestrator | 1 (you) | everything | |
 | Critic | 3-5 personas, fixed or drawn from a pool | the rubric and the items | other scores, authorship, whether an item was rewritten |
-| Writer | 1 per batch | failed items, scores, critic notes, constraints, titles already taken | the critics' persona files |
+| Writer | 1 per batch, kept for the whole run | failed items, scores, critic notes, constraints, titles already taken | the critics' persona files |
 | Held-out critic | 1, only at the end | the rubric and a sample | everything from the loop |
 
 ## Start with an interview: guide, don't just launch
@@ -197,12 +197,22 @@ Also tell it what passes: the bar, and who is on the jury in one line each.
 Ask for variety explicitly (openings, structure, themes); writers left alone
 converge on one winning template.
 
+**Keep the same writer from the first rewrite to the last.** Launch it once and
+send each new round of verdicts to that same agent (a follow-up message): it
+knows what it changed and why, so it does not undo a good choice or retry a
+rejected one. Tell it which version was kept and why the other lost. It still
+never sees the critics' persona files. Critics are the opposite: new every time.
+
+Start a new writer when the old one cannot be resumed, its context is nearly
+full, or it is stuck (see the stall rule). Then hand the new one the history:
+each version tried, why it was written, and how it was judged.
+
 ## The loop
 
 ```
 round 1: fresh critics judge every original; gate.mjs finds what fails
 repeat until the threshold is met or the round limit is reached:
-    writer rewrites what failed
+    the same writer rewrites what failed
     run the hard gates
     fresh critics judge old and new versions, mixed and unlabelled
     report.mjs keeps the better one and lists what still fails
@@ -253,7 +263,7 @@ With no limit, the stall rule below is what keeps the loop from running forever.
 **When it stalls** (an item failed twice, or a round passes under a quarter of
 what it tried), change the method, not the threshold: rewrite that item from a
 new concept, give the writer 3 candidates per item and let the jury pick, or use
-a stronger writer. If it still cannot pass, or the problem is in the source
+a stronger writer (with the history, as above). If it still cannot pass, or the problem is in the source
 material, tell the user and ask: drop it, keep the best version, or relax the
 bar. Lowering the bar is their decision, never yours.
 

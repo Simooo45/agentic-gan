@@ -4,6 +4,6 @@
   "description": "Agentic GAN: critics with personas and a separate writer, iterating until the output is good.",
   "owner": { "name": "Simone Elia", "url": "https://github.com/Simooo45" },
   "plugins": [
-    { "name": "agentic-gan", "version": "1.1.0", "source": "./", "description": "Raise the quality of generated work with persona critics, a separate rewriter and a pass rule fixed in advance." }
+    { "name": "agentic-gan", "version": "1.2.0", "source": "./", "description": "Raise the quality of generated work with persona critics, a separate rewriter and a pass rule fixed in advance." }
   ]
 }
